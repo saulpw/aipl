@@ -190,7 +190,9 @@ class AIPL:
         except Exception as e:
             if self.options.debug or self.options.test:
                 raise
-            return Error(cmd.linenum, cmd.opname, e)
+            annotated_ret = dict(result=Error(cmd.linenum, cmd.opname, e), cost_usd=self.cost_usd, cost_ms=int((time.time()-start_t)*1000))
+            self.cost_usd = 0
+            return annotated_ret
 
         end_t = time.time()
 
